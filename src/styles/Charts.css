@@ -1,0 +1,279 @@
+/* styles/Charts.css */
+.chart-wrapper {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: var(--box-shadow);
+}
+
+.dark-mode .chart-wrapper {
+  background: #1e1e1e;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--dark-color);
+}
+
+.dark-mode .chart-title {
+  color: #ffffff;
+}
+
+.chart-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.chart-btn {
+  padding: 6px 12px;
+  border: 1px solid #e0e0e0;
+  background: white;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dark-mode .chart-btn {
+  background: #2d2d2d;
+  border-color: #444;
+  color: #ccc;
+}
+
+.chart-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.chart-btn.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.chart-btn.icon {
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trend-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.trend-indicator.positive {
+  background: rgba(76, 201, 240, 0.1);
+  color: var(--good-text);
+}
+
+.trend-indicator.negative {
+  background: rgba(247, 37, 133, 0.1);
+  color: var(--bad-text);
+}
+
+.chart-plot {
+  height: 300px;
+  margin-bottom: 20px;
+}
+
+.custom-tooltip {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .custom-tooltip {
+  background: #2d2d2d;
+  border-color: #444;
+  color: #ffffff;
+}
+
+.tooltip-date {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--dark-color);
+}
+
+.dark-mode .tooltip-date {
+  color: #ffffff;
+}
+
+.tooltip-item {
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.custom-tooltip.pie {
+  text-align: center;
+  min-width: 100px;
+}
+
+.tooltip-name {
+  font-weight: 600;
+  color: var(--dark-color);
+}
+
+.dark-mode .tooltip-name {
+  color: #ffffff;
+}
+
+.tooltip-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.chart-footer {
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+
+.dark-mode .chart-footer {
+  border-top: 1px solid #333;
+}
+
+.chart-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.chart-stats .stat-label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.dark-mode .chart-stats .stat-label {
+  color: #aaa;
+}
+
+.chart-stats .stat-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--dark-color);
+}
+
+.dark-mode .chart-stats .stat-value {
+  color: #ffffff;
+}
+
+/* Pie Chart Styles */
+.pie-chart-container {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+
+.pie-chart {
+  flex: 1;
+}
+
+.pie-stats {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+.pie-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.stat-info {
+  flex: 1;
+}
+
+.stat-name {
+  display: block;
+  font-size: 14px;
+  color: #666;
+}
+
+.dark-mode .stat-name {
+  color: #aaa;
+}
+
+.stat-percent {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark-color);
+}
+
+.dark-mode .stat-percent {
+  color: #ffffff;
+}
+
+.chart-summary {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.dark-mode .chart-summary {
+  background: #2d2d2d;
+}
+
+.summary-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+}
+
+.dark-mode .summary-text {
+  color: #ccc;
+}
+
+.summary-text strong {
+  color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+  .pie-chart-container {
+    flex-direction: column;
+  }
+  
+  .chart-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-stats {
+    grid-template-columns: 1fr;
+  }
+}
